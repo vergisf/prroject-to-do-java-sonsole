@@ -6,17 +6,10 @@ public class Task {
     private boolean isFinished;
     private LocalDateTime date;
 
-    public Task(String description, LocalDateTime date) {
+    public Task(String description) {
         this.description = description;
-        this.date = date;
-    }
-
-    public Task(Boolean isFinished) {
-        this.isFinished = isFinished;
-    }
-
-    public Task(LocalDateTime date) {
-        this.date = date;
+        this.date = LocalDateTime.now();
+        this.isFinished = false;
     }
 
     public void isFinisheTask(boolean isFinished) {
@@ -29,6 +22,10 @@ public class Task {
 
     public boolean isFinished() {
         return isFinished;
+    }
+
+    public LocalDateTime createAt() {
+        return date;
     }
 
     @Override
